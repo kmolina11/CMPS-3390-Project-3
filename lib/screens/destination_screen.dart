@@ -1,0 +1,47 @@
+import 'package:flutter/material.dart';
+import 'package:project_3/screens/start_screen.dart';
+import '../models/destination.dart';
+
+class DestinationScreen extends StatelessWidget {
+  final Destination destination;
+
+  const DestinationScreen({
+    super.key,
+    required this.destination,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Your destination'),automaticallyImplyLeading: false),
+      body: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            
+            Text(
+              '${destination.city}, ${destination.country}',
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
+            const SizedBox(height: 16),
+            Text(destination.description),
+            const SizedBox(height: 24),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const StartScreen(),
+                  ),
+                  (route) => false,
+                );
+              },
+            child: const Text('Start over'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
