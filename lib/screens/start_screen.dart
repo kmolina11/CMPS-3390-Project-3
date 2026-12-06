@@ -17,7 +17,11 @@ class _StartScreenState extends State<StartScreen>{
     return Scaffold(
       appBar: AppBar(title: const Text('Plan your trip')),
       body: Center(
-        child: Column(
+        child: Container(
+          width: 350,
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
           children: [
             const Text('How Far Do You Want To Go'),
             DropdownButton<String>(
@@ -51,6 +55,7 @@ class _StartScreenState extends State<StartScreen>{
           ],
         ),
       ),
+    ),
     );
   }
 }

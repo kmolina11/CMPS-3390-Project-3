@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:project_3/screens/start_screen.dart';
-import 'screens/home_screen.dart';
-import 'screens/start_screen.dart';
 
 void main() {
   runApp(const TravelApp());
@@ -16,7 +14,22 @@ class TravelApp extends StatelessWidget {
     return MaterialApp(
       title: 'Travel app',
       theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: const Color.fromARGB(255, 36, 171, 144)),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color.fromARGB(255, 36, 171, 144)
+          ).copyWith(
+            primary: const Color.fromARGB(255, 36, 171, 144)
+          ),
+          scaffoldBackgroundColor: Colors.white,
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.lightBlue,
+          foregroundColor: Colors.tealAccent,
+        ),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.lightBlue,
+            foregroundColor: Colors.tealAccent,
+          ),
+        ),
         useMaterial3: true,
       ),
       home: const StartScreen(),
