@@ -10,7 +10,7 @@ Router createTravelRoutes(Controller controller) {
 
   router.get('/api/health', (Request request) {
     return Response.ok(
-      jsonEncode({'status': 'ok', 'service': 'spontaneous-travel-backend'}),
+      jsonEncode({'status': 'ok', 'service': 'sidequestbackend'}),
       headers: {'content-type': 'application/json; charset=utf-8'},
     );
   });
