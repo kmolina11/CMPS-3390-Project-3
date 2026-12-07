@@ -12,7 +12,7 @@ class HomeScreen extends StatelessWidget {
     super.key,
     required this.preferredDistance,
   });
-
+//list of sample destinations
   static const List<Destination> _destinations = [
     Destination(
       city: 'Kyoto',
@@ -33,7 +33,7 @@ class HomeScreen extends StatelessWidget {
       imageAsset: 'lib/assets/images/travel card image3.jpg',
     ),
   ];
-
+// Destination carrosel and transition button
   @override
   Widget build(BuildContext context) {
     return Scaffold(

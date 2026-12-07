@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:project_3/screens/home_screen.dart';
+import 'package:project_3/screens/button_screen.dart';
 import 'dart:async';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -105,7 +105,7 @@ void dispose() {
                           margin: const EdgeInsets.symmetric(horizontal: 24),
                           padding: const EdgeInsets.all(28),
                           decoration: BoxDecoration(
-                            color: const Color.fromARGB(255, 238, 173, 76),
+                            color: const Color.fromARGB(255, 173, 76, 238),
                             borderRadius: BorderRadius.circular(28),
                             boxShadow: const [
                               BoxShadow(
