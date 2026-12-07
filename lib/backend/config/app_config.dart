@@ -3,37 +3,36 @@ import 'dart:io';
 class AppConfig {
   final String host;
   final int port;
-  final String openTripMapApiKey;
 
   const AppConfig({
     required this.host,
     required this.port,
-    required this.openTripMapApiKey,
   });
 
-  static AppConfig load() {
-    final values = <String, String>{};
+  static Future<AppConfig> load({String envFilePath = '.env'}) async {
+    final fileValues = <String, String>{};
+    final envFile = File(envFilePath);
 
-    final envFile = File('.env');
-    if (envFile.existsSync()) {
-      for (final line in envFile.readAsLinesSync()) {
+    if (await envFile.exists()) {
+      final lines = await envFile.readAsLines();
+      for (final line in lines) {
         final trimmed = line.trim();
-        if (trimmed.isEmpty || trimmed.startsWith('#') || !trimmed.contains('=')) {
-          continue;
-        }
-        final splitAt = trimmed.indexOf('=');
-        values[trimmed.substring(0, splitAt).trim()] =
-            trimmed.substring(splitAt + 1).trim();
+        if (trimmed.isEmpty || trimmed.startsWith('#')) continue;
+
+        final separator = trimmed.indexOf('=');
+        if (separator <= 0) continue;
+
+        final key = trimmed.substring(0, separator).trim();
+        final value = trimmed.substring(separator + 1).trim();
+        fileValues[key] = value;
       }
     }
 
-    String read(String key, String fallback) =>
-        Platform.environment[key] ?? values[key] ?? fallback;
+    // Operating-system environment variables take priority over .env values.
+    final host = Platform.environment['HOST'] ?? fileValues['HOST'] ?? '127.0.0.1';
+    final portText = Platform.environment['PORT'] ?? fileValues['PORT'] ?? '3000';
+    final port = int.tryParse(portText) ?? 3000;
 
-    return AppConfig(
-      host: read('HOST', '127.0.0.1'),
-      port: int.tryParse(read('PORT', '3000')) ?? 3000,
-      openTripMapApiKey: read('OPENTRIPMAP_API_KEY', ''),
-    );
+    return AppConfig(host: host, port: port);
   }
 }

@@ -1,63 +1,78 @@
 import 'api_client.dart';
 
+/// Handles requests to Xotelo's hotel data API.
 class XoteloService {
   final ApiClient apiClient;
+  static const String _baseUrl = 'data.xotelo.com';
 
-  XoteloService({required this.apiClient});
+  XoteloService(this.apiClient);
 
-  Future<List<Map<String, dynamic>>> getHotels({
+  Future<Map<String, dynamic>> getHotelsByLocationKey({
     required String locationKey,
+    int limit = 10,
+    int offset = 0,
+    String sort = 'best_value',
   }) async {
-    if (locationKey.isEmpty || locationKey.startsWith('REPLACE_WITH_')) {
-      throw Exception('Xotelo location_key has not been configured for this city.');
+    final uri = Uri.https(_baseUrl, '/api/list', {
+      'location_key': locationKey,
+      'limit': limit.toString(),
+      'offset': offset.toString(),
+      'sort': sort,
+    });
+
+    final response = await apiClient.getJson(uri);
+    final result = response['result'];
+
+    if (result is! Map<String, dynamic>) {
+      throw const FormatException('Xotelo response did not contain a result object.');
     }
 
-    final uri = Uri.https(
-      'data.xotelo.com',
-      '/api/list',
-      {
-        'location_key': locationKey,
-        'limit': '10',
-        'sort': 'best_value',
-      },
-    );
+    final rawList = result['list'];
+    final hotels = rawList is List
+        ? rawList
+            .whereType<Map>()
+            .map((hotel) => Map<String, dynamic>.from(hotel))
+            .toList()
+        : <Map<String, dynamic>>[];
 
-    final data = await apiClient.getJson(uri);
-    if (data is! Map) return [];
-
-    final result = data['result'];
-    if (result is! Map || result['list'] is! List) return [];
-
-    return (result['list'] as List)
-        .whereType<Map>()
-        .map((hotel) => Map<String, dynamic>.from(hotel))
-        .toList();
+    return {
+      'status': hotels.isEmpty ? 'no_results' : 'ok',
+      'total_count': result['total_count'] ?? hotels.length,
+      'items': hotels,
+      'timestamp': response['timestamp'],
+    };
   }
 
   Future<Map<String, dynamic>> getHotelRates({
     required String hotelKey,
-    required DateTime checkIn,
-    required DateTime checkOut,
+    required String checkIn,
+    required String checkOut,
     String currency = 'USD',
+    int rooms = 1,
+    int adults = 1,
   }) async {
-    final uri = Uri.https(
-      'data.xotelo.com',
-      '/api/rates',
-      {
-        'hotel_key': hotelKey,
-        'chk_in': _date(checkIn),
-        'chk_out': _date(checkOut),
-        'currency': currency,
-      },
-    );
+    final uri = Uri.https(_baseUrl, '/api/rates', {
+      'hotel_key': hotelKey,
+      'chk_in': checkIn,
+      'chk_out': checkOut,
+      'currency': currency,
+      'rooms': rooms.toString(),
+      'adults': adults.toString(),
+    });
 
-    final data = await apiClient.getJson(uri);
-    if (data is Map) return Map<String, dynamic>.from(data);
-    return {};
+    final response = await apiClient.getJson(uri);
+    final result = response['result'];
+
+    if (result is! Map<String, dynamic>) {
+      throw const FormatException('Xotelo rates response did not contain a result object.');
+    }
+
+    return {
+      'status': 'ok',
+      'check_in': result['chk_in'],
+      'check_out': result['chk_out'],
+      'rates': result['rates'] is List ? result['rates'] : <dynamic>[],
+      'timestamp': response['timestamp'],
+    };
   }
-
-  String _date(DateTime date) =>
-      '${date.year.toString().padLeft(4, '0')}-'
-      '${date.month.toString().padLeft(2, '0')}-'
-      '${date.day.toString().padLeft(2, '0')}';
 }

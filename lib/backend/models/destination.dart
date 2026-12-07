@@ -1,23 +1,27 @@
+/// A destination that the Surprise Me! feature can select.
 class Destination {
-  final String city;
+  final String id;
+  final String name;
   final String country;
-  final double latitude;
-  final double longitude;
-
   final String xoteloLocationKey;
 
   const Destination({
-    required this.city,
+    required this.id,
+    required this.name,
     required this.country,
-    required this.latitude,
-    required this.longitude,
     required this.xoteloLocationKey,
   });
 
-  Map<String, dynamic> toJson() => {
-        'city': city,
-        'country': country,
-        'latitude': latitude,
-        'longitude': longitude,
-      };
+  bool get hasLocationKey =>
+      xoteloLocationKey.isNotEmpty &&
+      !xoteloLocationKey.startsWith('REPLACE_WITH_');
+
+  Map<String, dynamic> toPublicJson() {
+    return {
+      'id': id,
+      'name': name,
+      'country': country,
+      'hotel_search_configured': hasLocationKey,
+    };
+  }
 }

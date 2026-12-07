@@ -1,72 +1,76 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:shelf/shelf.dart';
 
 import '../config/destinations.dart';
 import '../models/destination.dart';
-import '../services/opentripmap_service.dart';
 import '../services/xotelo_service.dart';
 
 class Controller {
-  final OpenTripMapService openTripMap;
-  final XoteloService xotelo;
+  final XoteloService xoteloService;
+  final Random _random;
 
   Controller({
-    required this.openTripMap,
-    required this.xotelo,
-  });
+    required this.xoteloService,
+    Random? random,
+  }) : _random = random ?? Random();
 
-  Response health(Request request) {
-    return _json({'status': 'ok', 'message': 'Travel backend is running.'});
-  }
+  Response getDestinations(Request request) {
+    final publicDestinations = destinations
+        .map((destination) => destination.toPublicJson())
+        .toList();
 
-  Response listDestinations(Request request) {
-    return _json({'destinations': destinations.map((d) => d.toJson()).toList()});
-  }
-
-  Future<Response> randomTrip(Request request) async {
-    final Destination destination = getRandomDestination();
-
-    List<Map<String, dynamic>> attractions = [];
-    List<Map<String, dynamic>> hotels = [];
-    String attractionStatus = 'ok';
-    String hotelStatus = 'ok';
-
-    try {
-      attractions = await openTripMap.getAttractions(
-        latitude: destination.latitude,
-        longitude: destination.longitude,
-      );
-      if (attractions.isEmpty) attractionStatus = 'no_results';
-    } catch (error) {
-      attractionStatus = 'unavailable: $error';
-    }
-
-    try {
-      hotels = await xotelo.getHotels(
-        locationKey: destination.xoteloLocationKey,
-      );
-      if (hotels.isEmpty) hotelStatus = 'no_results';
-    } catch (error) {
-      hotelStatus = 'not_configured_or_unavailable: $error';
-    }
-
-    return _json({
-      'destination': destination.toJson(),
-      'attractions': {
-        'status': attractionStatus,
-        'items': attractions,
-      },
-      'hotels': {
-        'status': hotelStatus,
-        'items': hotels,
-      },
+    return _jsonResponse({
+      'count': publicDestinations.length,
+      'items': publicDestinations,
     });
   }
 
-  Response _json(Map<String, dynamic> body) {
+  Future<Response> getRandomDestination(Request request) async {
+    final destination = selectRandomDestination();
+
+    if (!destination.hasLocationKey) {
+      return _jsonResponse({
+        'destination': destination.toPublicJson(),
+        'hotels': {
+          'status': 'not_configured',
+          'message': 'Add this destination\'s Xotelo location_key in destinations.dart.',
+          'items': <dynamic>[],
+        },
+      });
+    }
+
+    try {
+      final hotels = await xoteloService.getHotelsByLocationKey(
+        locationKey: destination.xoteloLocationKey,
+        limit: 10,
+      );
+
+      return _jsonResponse({
+        'destination': destination.toPublicJson(),
+        'hotels': hotels,
+      });
+    } catch (error) {
+      return _jsonResponse({
+        'destination': destination.toPublicJson(),
+        'hotels': {
+          'status': 'unavailable',
+          'message': error.toString(),
+          'items': <dynamic>[],
+        },
+      });
+    }
+  }
+
+  /// Kept public so the destination-selection behavior can be unit tested
+  Destination selectRandomDestination() {
+    return destinations[_random.nextInt(destinations.length)];
+  }
+
+  Response _jsonResponse(Map<String, dynamic> data) {
     return Response.ok(
-      jsonEncode(body),
+      jsonEncode(data),
       headers: {'content-type': 'application/json; charset=utf-8'},
     );
   }

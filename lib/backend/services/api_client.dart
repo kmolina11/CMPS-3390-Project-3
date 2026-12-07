@@ -7,17 +7,28 @@ class ApiClient {
 
   ApiClient({http.Client? client}) : _client = client ?? http.Client();
 
-  Future<dynamic> getJson(Uri uri) async {
+  Future<Map<String, dynamic>> getJson(Uri uri) async {
     final response = await _client
         .get(uri, headers: {'Accept': 'application/json'})
         .timeout(const Duration(seconds: 20));
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw Exception('Request failed: HTTP ${response.statusCode}');
+      throw Exception('Request failed with HTTP ${response.statusCode}.');
     }
 
-    return jsonDecode(response.body);
+    final decoded = jsonDecode(response.body);
+    if (decoded is! Map<String, dynamic>) {
+      throw const FormatException('The API did not return a JSON object.');
+    }
+
+    if (decoded['error'] != null) {
+      throw Exception('Xotelo error: ${decoded['error']}');
+    }
+
+    return decoded;
   }
 
-  void close() => _client.close();
+  void close() {
+    _client.close();
+  }
 }

@@ -1,52 +1,36 @@
 import 'package:shelf/shelf.dart';
-import 'package:shelf_router/shelf_router.dart';
 
-import 'config/app_config.dart';
 import 'controllers/controller.dart';
 import 'routes/routes.dart';
 import 'services/api_client.dart';
-import 'services/opentripmap_service.dart';
 import 'services/xotelo_service.dart';
 
-Handler createHandler(AppConfig config) {
+Handler createHandler() {
   final apiClient = ApiClient();
-
-  final controller = Controller(
-    openTripMap: OpenTripMapService(
-      apiClient: apiClient,
-      apiKey: config.openTripMapApiKey,
-    ),
-    xotelo: XoteloService(apiClient: apiClient),
-  );
-
+  final xoteloService = XoteloService(apiClient);
+  final controller = Controller(xoteloService: xoteloService);
   final router = createTravelRoutes(controller);
 
-  return const Pipeline()
-      .addMiddleware(_corsMiddleware())
+  final pipeline = const Pipeline()
       .addMiddleware(logRequests())
-      .addHandler(router);
+      .addMiddleware(_corsMiddleware);
+
+  return pipeline.addHandler(router.call);
 }
 
-Middleware _corsMiddleware() {
-  return (Handler innerHandler) {
-    return (Request request) async {
-      if (request.method == 'OPTIONS') {
-        return Response.ok(
-          '',
-          headers: {
-            'Access-Control-Allow-Origin': 'http://localhost:5000',
-            'Access-Control-Allow-Methods': 'GET, OPTIONS',
-            'Access-Control-Allow-Headers': 'Origin, Content-Type, Accept',
-          },
-        );
-      }
+Middleware get _corsMiddleware => (Handler innerHandler) {
+      return (Request request) async {
+        if (request.method == 'OPTIONS') {
+          return Response.ok('', headers: _corsHeaders);
+        }
 
-      final response = await innerHandler(request);
-      return response.change(headers: {
-        'Access-Control-Allow-Origin': 'http://localhost:5000',
-        'Access-Control-Allow-Methods': 'GET, OPTIONS',
-        'Access-Control-Allow-Headers': 'Origin, Content-Type, Accept',
-      });
+        final response = await innerHandler(request);
+        return response.change(headers: _corsHeaders);
+      };
     };
-  };
-}
+
+const Map<String, String> _corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, OPTIONS',
+  'Access-Control-Allow-Headers': 'Origin, Content-Type, Accept',
+};
