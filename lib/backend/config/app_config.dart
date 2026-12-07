@@ -1,3 +1,4 @@
+// Configures the server's host and port.
 import 'dart:io';
 
 class AppConfig {

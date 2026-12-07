@@ -1,3 +1,4 @@
+// Connects the services, controller, routes, and middleware to create a Shelf handler for the backend HTTP server.
 import 'package:shelf/shelf.dart';
 
 import 'controllers/controller.dart';

@@ -1,3 +1,4 @@
+// Starts the backend HTTP server.
 import 'dart:io';
 import 'dart:developer' as developer;
 
