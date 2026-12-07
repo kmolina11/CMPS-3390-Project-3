@@ -1,3 +1,4 @@
+// Provides a list of destinations and a function to get a random destination.
 import 'dart:math';
 
 import '../models/destination.dart';

@@ -1,3 +1,4 @@
+// Defines the routes for the backend HTTP server.
 import 'dart:convert';
 
 import 'package:shelf/shelf.dart';

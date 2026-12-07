@@ -1,3 +1,4 @@
+// Provides a simple HTTP client for making requests to the Xotelo API.
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;

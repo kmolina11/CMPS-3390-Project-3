@@ -1,3 +1,4 @@
+// Handles random destination selection and hotel retrieval from Xotelo.
 import 'dart:convert';
 import 'dart:math';
 
