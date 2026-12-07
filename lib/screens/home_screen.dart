@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../models/destination.dart';
-import 'destination_screen.dart';
 import 'loading_screen.dart';
 
 class HomeScreen extends StatelessWidget {
