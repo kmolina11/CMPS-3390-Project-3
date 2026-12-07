@@ -19,15 +19,15 @@ class TravelApp extends StatelessWidget {
           ).copyWith(
             primary: const Color.fromARGB(255, 36, 171, 144)
           ),
-          scaffoldBackgroundColor: Colors.white,
+          scaffoldBackgroundColor: Color.fromARGB(255, 255, 255, 255),
         appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.lightBlue,
-          foregroundColor: Colors.tealAccent,
+          backgroundColor:  Color.fromARGB(255, 255, 255, 255),
+          foregroundColor: const Color.fromARGB(255, 173, 76, 238),
         ),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.lightBlue,
-            foregroundColor: Colors.tealAccent,
+            backgroundColor: const Color.fromARGB(255, 76, 238, 173),
+            foregroundColor:  const Color.fromARGB(255, 255, 255, 255),
           ),
         ),
         useMaterial3: true,
