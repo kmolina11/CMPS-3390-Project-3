@@ -74,7 +74,7 @@ void dispose() {
                     // Small slideshow image box.
                     Center(
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 1000),
+                        constraints: const BoxConstraints(maxWidth: 2000),
                         child: SizedBox(
                           width: double.infinity,
                           height: imageHeight * 2.5,

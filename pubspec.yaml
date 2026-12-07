@@ -66,6 +66,9 @@ flutter:
      - lib/assets/images/travel image3.jpg
      - lib/assets/images/travel image4.jpg
      - lib/assets/images/travel image5.jpg
+     - lib/assets/images/travel card image1.jpg
+     - lib/assets/images/travel card image2.jpg
+     - lib/assets/images/travel card image3.jpg
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
