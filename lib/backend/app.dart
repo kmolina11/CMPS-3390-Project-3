@@ -1,15 +1,23 @@
-// Connects the services, controller, routes, and middleware to create a Shelf handler for the backend HTTP server.
 import 'package:shelf/shelf.dart';
 
+import 'config/app_config.dart';
 import 'controllers/controller.dart';
 import 'routes/routes.dart';
 import 'services/api_client.dart';
+import 'services/opentripmap_service.dart';
 import 'services/xotelo_service.dart';
 
-Handler createHandler() {
+Handler createHandler({required AppConfig config}) {
   final apiClient = ApiClient();
   final xoteloService = XoteloService(apiClient);
-  final controller = Controller(xoteloService: xoteloService);
+  final openTripMapService = OpenTripMapService(
+    apiClient: apiClient,
+    apiKey: config.openTripMapApiKey,
+  );
+  final controller = Controller(
+    xoteloService: xoteloService,
+    openTripMapService: openTripMapService,
+  );
   final router = createTravelRoutes(controller);
 
   final pipeline = const Pipeline()

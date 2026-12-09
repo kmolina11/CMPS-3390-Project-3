@@ -5,7 +5,7 @@ import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
 
 import '../controllers/controller.dart';
-
+/// Creates and returns the router for the travel backend API.
 Router createTravelRoutes(Controller controller) {
   final router = Router();
 
@@ -15,8 +15,9 @@ Router createTravelRoutes(Controller controller) {
       headers: {'content-type': 'application/json; charset=utf-8'},
     );
   });
-
+  /// Retrieves a list of all available travel destinations.
   router.get('/api/destinations', controller.getDestinations);
+  /// Retrieves a random travel destination along with nearby attractions and hotels.
   router.get('/api/travel/random', controller.getRandomDestination);
 
   return router;
