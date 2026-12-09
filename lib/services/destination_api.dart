@@ -1,24 +1,32 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
-import '../models/destination.dart';
-
 class DestinationApi {
-    Future<Destination> getRandomDestination() async {
-    final url = Uri.parse('http://api.opentripmap.com/0.1/en/places/autosuggest');
-    final response = await http.get(url);
+  // Address of our local Dart/Shelf backend.
+  static const String _baseUrl = 'http://127.0.0.1:3000';
 
+  // Request a random destination, its attractions, and its hotels.
+  Future<Map<String, dynamic>> getRandomDestination() async {
+    final url = Uri.parse('$_baseUrl/api/travel/random');
+
+    final response = await http.get(url, headers: {'Accept': 'application/json'},
+    ).timeout(const Duration(seconds: 30));
+
+    // Check whether the backend request succeeded.
     if (response.statusCode != 200) {
-      throw Exception('Could not load a destination');
+      throw Exception('Could not load destination. Status: ${response.statusCode}',
+      );
     }
 
-    final json = jsonDecode(response.body) as Map<String, dynamic>;
+    // Convert the JSON response into a Dart Map.
+    final decoded = jsonDecode(response.body);
 
-    return Destination(
-      city: json['city'] as String,
-      country: json['country'] as String,
-      description: json['description'] as String,
-    );
+    if (decoded is! Map<String, dynamic>) {
+      throw const FormatException(
+        'Something in the backend went horribly wrong.(Please don\'t get to this point.)',
+      );
+    }
+    /// Return the decoded JSON response as a Dart Map.
+    return decoded;
   }
-
 }

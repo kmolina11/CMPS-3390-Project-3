@@ -1,6 +1,8 @@
 // Provides a list of destinations and a function to get a random destination.
 import '../models/destination.dart';
 
+/// A list of predefined travel destinations.
+/// Each destination includes an ID, name, country, latitude, longitude, and Xotelo location key.
 const List<Destination> destinations = [
   Destination(
     id: 'paris',

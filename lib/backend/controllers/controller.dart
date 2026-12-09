@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:math';
-
+/// Dart imports for JSON encoding and random number generation.
 import 'package:shelf/shelf.dart';
-
+/// Controller for handling requests related to destinations, attractions, and hotels.
 import '../config/destinations.dart';
 import '../models/destination.dart';
 import '../services/opentripmap_service.dart';
@@ -33,8 +33,7 @@ class Controller {
       'items': publicDestinations,
     });
   }
-  /// Retrieves a random destination along with nearby attractions and hotels.
-  ///
+  /// Attempts to retrieve a random destination and its associated attractions and hotels, handling any errors gracefully.
   /// The response includes the destination's public information, a list of nearby attractions, and a list of nearby hotels.
   Future<Response> getRandomDestination(Request request) async {
     final destination = selectRandomDestination();
@@ -60,12 +59,12 @@ class Controller {
   ) async {
     if (!openTripMapService.isConfigured) {
       return {
-        'status': 'not_configured',
+        'status': 'NOTCONFIGURED',
         'message': 'Add OPENTRIPMAP_API_KEY to the project root .env file.',
         'items': <dynamic>[],
       };
     }
-
+    /// Attempts to retrieve nearby attractions and handles any errors gracefully.
     try {
       return await openTripMapService.getNearbyAttractions(
         latitude: destination.latitude,
@@ -90,12 +89,12 @@ class Controller {
   ) async {
     if (!destination.hasLocationKey) {
       return {
-        'status': 'not_configured',
+        'status': 'NOTCONFIGURED',
         'message': 'Add this destination\'s Xotelo location_key in destinations.dart.',
         'items': <dynamic>[],
       };
     }
-
+    /// Sends the GET request to the Xotelo API and processes the response.
     try {
       return await xoteloService.getHotelsByLocationKey(
         locationKey: destination.xoteloLocationKey,
