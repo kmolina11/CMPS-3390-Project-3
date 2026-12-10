@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
-import '../models/destination.dart';
+import '../placeholder models/destination.dart';
 
 class DestinationApi {
     Future<Destination> getRandomDestination() async {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:project_3/models/destination.dart';
 import 'package:project_3/screens/start_screen.dart';
+import 'package:project_3/backend/models/destination.dart';
 
 class DestinationScreen extends StatelessWidget {
   final Destination destination;
@@ -23,12 +23,12 @@ class DestinationScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '${destination.city}, ${destination.country}',
+              '${destination.name}, ${destination.country}',
               style: Theme.of(context).textTheme.headlineMedium,
             ),
             const SizedBox(height: 16),
             Text(
-              destination.description,
+              destination.xoteloLocationKey,
               style: Theme.of(context).textTheme.bodyLarge,
             ),
             const SizedBox(height: 24),

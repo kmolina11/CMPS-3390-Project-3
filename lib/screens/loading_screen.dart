@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../models/destination.dart';
+import 'package:project_3/backend/models/destination.dart';
 import 'destination_screen.dart';
 
 class LoadingScreen extends StatefulWidget {

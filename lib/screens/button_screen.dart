@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:project_3/models/destination.dart';
+import 'package:project_3/placeholder%20models/destination.dart';
 import 'package:project_3/screens/loading_screen.dart';
 
 class HomeScreen extends StatelessWidget {
