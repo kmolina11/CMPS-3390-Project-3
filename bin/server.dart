@@ -1,15 +1,12 @@
-// Starts the backend HTTP server.
 import 'dart:io';
-import 'dart:developer' as developer;
 
 import 'package:shelf/shelf_io.dart' as shelf_io;
-
-import 'package:project_3/backend/app.dart';
-import 'package:project_3/backend/config/app_config.dart';
+import '../lib/backend/app.dart';
+import '../lib/backend/config/app_config.dart';
 
 Future<void> main() async {
   final config = await AppConfig.load();
-  final handler = createHandler();
+  final handler = createHandler(config: config);
 
   final server = await shelf_io.serve(
     handler,
@@ -17,9 +14,7 @@ Future<void> main() async {
     config.port,
   );
 
-  developer.log(
-    'Sidequest backend is running at http://${config.host}:${server.port}',
-    name: 'sidequest.server',
-  );
-  developer.log('Press Ctrl+C to stop the server.', name: 'sidequest.server');
+  print('Travel backend is running at http://${config.host}:${server.port}');
+  print('OpenTripMap: ${config.hasOpenTripMapApiKey ? 'configured' : 'NOT CONFIGURED'}');
+  print('Press Ctrl+C to stop the server.');
 }
