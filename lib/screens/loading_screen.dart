@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:project_3/backend/models/api_destination.dart';
+import 'package:project_3/backend/models/travel_results.dart';
 import 'package:project_3/screens/destination_screen.dart';
 import 'package:project_3/backend/services/travel_api_service.dart';
 
@@ -22,14 +23,14 @@ class _LoadingScreenState extends State<LoadingScreen> {
 
   Future<void> _loadDestination() async {
     try {
-      final ApiDestination destination = await _api.getRandomDestination();
+      final TravelResults results = await _api.getRandomDestination();
 
       if (!mounted) return;
 
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => DestinationScreen(destination: destination),
+          builder: (context) => DestinationScreen(result: results),
           ),
         );
     }catch (error) {

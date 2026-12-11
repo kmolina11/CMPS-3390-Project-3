@@ -4,11 +4,12 @@ import 'package:http/http.dart' as http;
 import 'package:project_3/backend/models/api_destination.dart';
 import 'package:project_3/backend/models/api_destination.dart';
 import 'package:shelf/shelf.dart';
+import 'package:project_3/backend/models/travel_results.dart';
 
 class TravelApiService {
   static const String _baseUrl = 'http://127.0.0.1:3000';
 
-  Future<ApiDestination> getRandomDestination() async {
+  Future<TravelResults> getRandomDestination() async {
     final uri = Uri.parse('$_baseUrl/api/travel/random');
 
     final response = await http.get(uri, headers: {'Accept': 'application/json'}).timeout(const Duration(seconds: 20));
@@ -27,7 +28,7 @@ class TravelApiService {
       throw const FormatException('Backend response did not include destination');
     }
 
-    return ApiDestination.fromjson(Map<String, dynamic>.from(destinationJson),
+    return TravelResults.fromJson(Map<String, dynamic>.from(decoded),
     );
   }
 }
