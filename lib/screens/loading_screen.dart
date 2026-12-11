@@ -1,20 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:project_3/backend/models/destination.dart';
-import 'destination_screen.dart';
+import 'package:project_3/backend/models/api_destination.dart';
+import 'package:project_3/screens/destination_screen.dart';
+import 'package:project_3/backend/services/travel_api_service.dart';
 
 class LoadingScreen extends StatefulWidget {
-  final Destination destination;
-
-  const LoadingScreen({
-    super.key,
-    required this.destination,
-  });
+  const LoadingScreen({super.key});
 
   @override
   State<LoadingScreen> createState() => _LoadingScreenState();
 }
 
 class _LoadingScreenState extends State<LoadingScreen> {
+  final TravelApiService _api = TravelApiService();
+  String? _error;
+
   @override
   void initState() {
     super.initState();
@@ -22,21 +21,56 @@ class _LoadingScreenState extends State<LoadingScreen> {
   }
 
   Future<void> _loadDestination() async {
-    await Future.delayed(const Duration(seconds: 2));
+    try {
+      final ApiDestination destination = await _api.getRandomDestination();
 
-    if (!mounted) return;
+      if (!mounted) return;
 
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => DestinationScreen(
-        destination: widget.destination,
-        ),
-        ),
-    );
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => DestinationScreen(destination: destination),
+          ),
+        );
+    }catch (error) {
+      if (!mounted) return;
+
+      setState((){
+        _error = error.toString();
+      });
+    }
+  }
+
+  void _retry() {
+    setState(() {
+      _error = null;      
+    });
+    _loadDestination();
   }
 
   @override
   Widget build(BuildContext context) {
+    if (_error != null){
+      return Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(_error!, textAlign: TextAlign.center),
+                const SizedBox(height: 16),
+                ElevatedButton(
+                  onPressed: _retry,
+                 child: const Text('Try again'),
+                 ),
+              ],
+            ),
+            ),
+        ),
+      );
+    }
+
     return const Scaffold(
       body: Center(
         child: Column(
@@ -44,10 +78,10 @@ class _LoadingScreenState extends State<LoadingScreen> {
           children: [
             CircularProgressIndicator(),
             SizedBox(height: 16),
-            Text('Lets see where to go...')
-          ]
+            Text('Finding your destination...'),
+          ],
         ),
       ),
     );
-  }
+}
 }

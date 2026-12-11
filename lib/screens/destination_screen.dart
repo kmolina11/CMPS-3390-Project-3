@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:project_3/screens/start_screen.dart';
-import 'package:project_3/backend/models/destination.dart';
+import 'package:project_3/backend/models/api_destination.dart';
 
 class DestinationScreen extends StatelessWidget {
-  final Destination destination;
+  final ApiDestination destination;
 
   const DestinationScreen({
     super.key,
@@ -28,8 +28,7 @@ class DestinationScreen extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              destination.xoteloLocationKey,
-              style: Theme.of(context).textTheme.bodyLarge,
+              'Coordinates: ${destination.latitude}, ${destination.longitude}',
             ),
             const SizedBox(height: 24),
             ElevatedButton(

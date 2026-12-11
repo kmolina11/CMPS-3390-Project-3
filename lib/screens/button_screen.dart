@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:project_3/placeholder%20models/destination.dart';
+import 'package:project_3/placeholder%20models/destination_placeholder.dart' as placeholder;
 import 'package:project_3/screens/loading_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -13,20 +13,20 @@ class HomeScreen extends StatelessWidget {
     required this.preferredDistance,
   });
 //list of sample destinations
-  static const List<Destination> _destinations = [
-    Destination(
+  static const List<placeholder.DestinationPlaceholder> _destinations = [
+  placeholder.DestinationPlaceholder(
       city: 'Kyoto',
       country: 'Japan',
       description: 'Temples, gardens, and historic streets.',
       imageAsset: 'lib/assets/images/travel card image1.jpg',
     ),
-    Destination(
+    placeholder.DestinationPlaceholder(
       city: 'Lisbon',
       country: 'Portugal',
       description: 'Colorful streets and coastal views.',
       imageAsset: 'lib/assets/images/travel card image2.jpg',
     ),
-    Destination(
+    placeholder.DestinationPlaceholder(
       city: 'Reykjavik',
       country: 'Iceland',
       description: 'Hot springs and dramatic landscapes.',
@@ -66,7 +66,7 @@ class HomeScreen extends StatelessWidget {
                       context,
                       MaterialPageRoute(
                         builder: (context) =>
-                            LoadingScreen(destination: destination),
+                            LoadingScreen(),
                       ),
                     );
                   },
@@ -82,7 +82,7 @@ class HomeScreen extends StatelessWidget {
 }
 
 class DestinationCarousel extends StatefulWidget {
-  final List<Destination> destinations;
+  final List<placeholder.DestinationPlaceholder> destinations;
 
   const DestinationCarousel({
     super.key,
