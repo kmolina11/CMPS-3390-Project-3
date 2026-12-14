@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:project_3/backend/models/api_destination.dart';
-import 'package:project_3/backend/models/api_destination.dart';
 import 'package:shelf/shelf.dart';
 import 'package:project_3/backend/models/travel_results.dart';
 
